@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Bloom 🌸 — a word garden for Adrianna</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>" />
+<link rel="stylesheet" href="src/style.css" />
+</head>
+<body>
+<div class="petals" id="petals" aria-hidden="true"></div>
+
+<main class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🌸</span>
+      <div>
+        <h1>Bloom</h1>
+        <p class="tagline">a little word garden, just for Adrianna</p>
+      </div>
+    </div>
+    <div class="scores">
+      <div class="stat"><span class="num" id="score">0</span><span class="lbl">score</span></div>
+      <div class="stat"><span class="num" id="chain">1</span><span class="lbl">flowers</span></div>
+      <div class="stat best"><span class="num" id="best">0</span><span class="lbl">best</span></div>
+    </div>
+  </header>
+
+  <section class="howto" id="howto">
+    <button class="howto-close" id="howtoClose" aria-label="close">×</button>
+    <h2>How to grow your garden</h2>
+    <p>Start with the little seed word. Each turn, plant a <b>new word</b> that
+       keeps <b>every letter</b> of the current word and <b>adds exactly one more</b>
+       (you can rearrange freely).</p>
+    <p class="example"><code>cat</code> → <code>cart</code> → <code>crate</code> → <code>carets</code> → <code>cartels</code> 🌸</p>
+    <p>Every word blooms a flower. Longer words grow bigger blooms and score more.
+       Grow the longest vine you can — and watch for the love notes hidden along the way. 💛</p>
+    <button class="btn primary" id="howtoStart">Let's plant 🌱</button>
+  </section>
+
+  <section class="controls">
+    <div class="mode-toggle" role="tablist" aria-label="game mode">
+      <button class="mode active" id="modeDaily" role="tab">Today's seed</button>
+      <button class="mode" id="modeFree" role="tab">Free play</button>
+    </div>
+    <button class="btn ghost" id="newBtn" title="Start a fresh bloom">↻ New bloom</button>
+  </section>
+
+  <section class="garden">
+    <div class="vine" id="vine"></div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+
+  <section class="inputbar">
+    <div class="current-hint" id="currentHint"></div>
+    <form class="growform" id="growform" autocomplete="off">
+      <input id="wordInput" type="text" inputmode="latin" autocapitalize="none"
+             autocomplete="off" spellcheck="false" placeholder="grow a word…" aria-label="next word" />
+      <button class="btn primary" type="button" id="growBtn">Grow 🌱</button>
+    </form>
+    <div class="tools">
+      <button class="btn tiny" id="hintBtn">💡 Hint <span id="hintCount">(3)</span></button>
+      <button class="btn tiny" id="undoBtn">↶ Undo</button>
+      <button class="btn tiny" id="shareBtn">🌷 Share</button>
+      <button class="btn tiny" id="helpBtn">? How to play</button>
+    </div>
+  </section>
+
+  <section class="notes" id="notes" hidden>
+    <h3>💌 Love notes</h3>
+    <ul id="notesList"></ul>
+  </section>
+</main>
+
+<!-- celebration overlay -->
+<div class="overlay" id="overlay" hidden>
+  <div class="overlay-card">
+    <div class="overlay-bouquet" id="overlayBouquet"></div>
+    <h2 id="overlayTitle">Beautiful bloom!</h2>
+    <p id="overlayMsg"></p>
+    <div class="overlay-stats" id="overlayStats"></div>
+    <div class="overlay-btns">
+      <button class="btn primary" id="overlayAgain">Grow another 🌱</button>
+      <button class="btn ghost" id="overlayShare">🌷 Share</button>
+    </div>
+  </div>
+</div>
+
+<script src="src/words.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
